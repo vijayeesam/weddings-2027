@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay Eesam & Co. | Wedding Photography</title>
+<meta name="description" content="Wedding photography by Vijay Eesam & Co. Now taking enquiries for 2027 weddings in Bangalore, Chennai, Hyderabad, Vijayawada and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110d; --ink-2:#1d1914; --ivory:#f4efe6; --muted:#b7ab98; --gold:#c9a463; --gold-2:#a8843f; --line:rgba(244,239,230,.14);
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,92vw);margin:0 auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em;line-height:1.1}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+  header.solid{background:rgba(20,17,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .mark{font-family:var(--serif);font-size:1.35rem;letter-spacing:.32em}
+  .nav ul{display:flex;gap:2rem;list-style:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+  .nav ul a{opacity:.8}.nav ul a:hover{opacity:1;color:var(--gold)}
+  .btn{display:inline-block;border:1px solid var(--gold);color:var(--ivory);padding:.9rem 1.8rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;transition:background .25s,color .25s;cursor:pointer;background:transparent;font-family:var(--sans)}
+  .btn:hover{background:var(--gold);color:var(--ink)}
+  .btn.solid{background:var(--gold);color:var(--ink)}
+  .btn.solid:hover{background:var(--ivory)}
+  @media (max-width:760px){.nav ul{display:none}}
+
+  /* hero */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;gap:1.6rem;padding:120px 6vw 80px}
+  .hero h1{font-size:clamp(2.6rem,5vw,4.6rem)}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p{color:var(--muted);max-width:30rem;font-size:1.02rem}
+  .hero-img{position:relative;overflow:hidden}
+  .hero-img img{object-position:center 25%;animation:settle 2.4s ease-out both}
+  @keyframes settle{from{transform:scale(1.06);opacity:.4}to{transform:scale(1);opacity:1}}
+  .credit{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}.hero-img{height:78svh;order:-1}.hero-text{padding:48px 6vw 64px}}
+
+  /* sections */
+  section{padding:120px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:56px;flex-wrap:wrap}
+  .head h2{font-size:clamp(2.1rem,4vw,3.2rem);max-width:40rem}
+  .head p{color:var(--muted);max-width:26rem}
+
+  /* stories */
+  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .story{cursor:pointer}
+  .story .frame{aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
+  .story img{transition:transform 1.2s ease}
+  .story:hover img{transform:scale(1.04)}
+  .story h3{font-size:1.6rem;margin-top:18px}
+  .story p{color:var(--muted);font-size:.9rem}
+  .story .count{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+  .story.wide{grid-column:span 2}
+  .story.wide .frame{aspect-ratio:8/5}
+  @media (max-width:900px){.stories{grid-template-columns:1fr 1fr}.story.wide{grid-column:span 2}.story.wide .frame{aspect-ratio:8/5}}
+  @media (max-width:560px){.stories{grid-template-columns:1fr}.story.wide{grid-column:auto}}
+
+  /* quote */
+  .quote{background:var(--ink-2);text-align:center}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.8rem);font-style:italic;max-width:52rem;margin:0 auto;line-height:1.3}
+  .quote cite{display:block;margin-top:24px;font-style:normal}
+
+  /* gallery */
+  .gallery{columns:4 260px;column-gap:16px}
+  .gallery figure{break-inside:avoid;margin-bottom:16px;overflow:hidden;cursor:zoom-in;background:var(--ink-2)}
+  .gallery img{height:auto;transition:opacity .4s,transform 1s}
+  .gallery figure:hover img{transform:scale(1.03)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px;border-top:1px solid var(--line);padding-top:48px}
+  .steps span{font-family:var(--serif);font-size:2.4rem;color:var(--gold)}
+  .steps h3{font-size:1.5rem;margin:8px 0}
+  .steps p{color:var(--muted);font-size:.95rem}
+
+  /* enquiry */
+  .enquire{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--ivory);color:var(--ink)}
+  .enquire .side{position:relative;min-height:640px}
+  .enquire .side img{position:absolute;inset:0}
+  .enquire form{padding:80px 6vw;display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;align-content:center}
+  .enquire h2{grid-column:1/-1;font-size:clamp(2rem,3.6vw,3rem)}
+  .enquire .lead{grid-column:1/-1;color:#6b6152;margin-top:-8px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#7a6d58}
+  input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cbbfa9;padding:10px 2px;outline:none;border-radius:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold-2)}
+  textarea{resize:vertical;min-height:70px}
+  .enquire .btn{grid-column:1/-1;justify-self:start;border-color:var(--ink);color:var(--ink)}
+  .enquire .btn:hover{background:var(--ink);color:var(--ivory)}
+  .note{grid-column:1/-1;font-size:.8rem;color:#7a6d58}
+  .done{grid-column:1/-1;display:none;background:#ece4d4;padding:16px 18px;font-size:.92rem}
+  @media (max-width:900px){.enquire{grid-template-columns:1fr}.enquire .side{min-height:60svh}.enquire form{grid-template-columns:1fr;padding:56px 6vw}}
+
+  footer{padding:64px 0 48px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:end}
+  .foot .mark{font-size:1.6rem}
+  .foot p,.foot a{color:var(--muted);font-size:.88rem}
+  .foot a:hover{color:var(--gold)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,8,6,.96);z-index:50;display:none;align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb img{width:auto;height:auto;max-width:92vw;max-height:84svh;object-fit:contain}
+  .lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:1.2rem;color:var(--muted)}
+  .lb button{position:absolute;background:none;border:0;color:var(--ivory);font-size:2.2rem;cursor:pointer;padding:16px;opacity:.75}
+  .lb button:hover{opacity:1;color:var(--gold)}
+  .lb .x{top:10px;right:16px}.lb .prev{left:8px}.lb .next{right:8px}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}.hero-img img{animation:none}}
+
+  .wa{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--gold);color:var(--ink);padding:.8rem 1.2rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .wa:hover{background:var(--ivory)}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="mark">VIJAYEESAM</a>
+    <ul>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding:0">
+    <div class="hero-text">
+      <span class="eyebrow">Vijay Eesam &amp; Co.</span>
+      <h1>Wedding photographs, made to be <em>kept</em>.</h1>
+      <p>Portraits, rituals and the quiet moments in between, photographed by Vijay Eesam and his team. Now taking enquiries for 2027 weddings.</p>
+      <div><a href="#enquire" class="btn solid">Check your date</a></div>
+      <span class="credit">Bangalore · Chennai · Hyderabad · Vijayawada · Coimbatore · Nellore</span>
+    </div>
+    <div class="hero-img"><img src="img/gold-bride-portrait-01.jpg" alt="Bride in a gold Kanjeevaram saree, seated portrait"></div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="head fade">
+        <h2>Recent stories</h2>
+        <p>Every couple gets the full story: the getting ready, the rituals, the family, and the portraits. Tap a story to see more of it.</p>
+      </div>
+      <div class="stories" id="storyGrid"></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap fade">
+      <span class="eyebrow">Gold. Grace. Heritage.</span>
+      <blockquote style="margin-top:24px">A few beautiful photographs can make an impression. An entire gallery should leave one.</blockquote>
+      <cite class="credit">Vijay Eesam &amp; Co.</cite>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="head fade">
+        <h2>From the archive</h2>
+        <p>A selection from weddings and engagements across South India.</p>
+      </div>
+      <div class="gallery" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head fade"><h2>How we work</h2></div>
+      <div class="steps fade">
+        <div><span>01</span><h3>Tell us about your wedding</h3><p>Your date, city and venue, and how many events you are planning. It takes a minute.</p></div>
+        <div><span>02</span><h3>See a complete gallery</h3><p>We send you one full wedding from start to finish, so you see what you would actually receive.</p></div>
+        <div><span>03</span><h3>Talk to the team</h3><p>A call to walk through your events, coverage and the details that matter to your family.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire" style="padding:0">
+    <div class="enquire">
+      <div class="side"><img src="img/preethi-vengal-01.jpg" alt="Couple seated on palace steps at dusk"></div>
+      <form id="enquiryForm" novalidate>
+        <span class="eyebrow" style="color:var(--gold-2)">Enquire</span>
+        <h2>Tell us about your wedding</h2>
+        <p class="lead">We reply to every enquiry personally, usually within a day.</p>
+
+        <div class="field"><label for="name">Your name</label><input id="name" required autocomplete="name"></div>
+        <div class="field"><label for="phone">WhatsApp number</label><input id="phone" type="tel" required autocomplete="tel" placeholder="+91"></div>
+        <div class="field"><label for="date">Wedding date</label><input id="date" type="month" required></div>
+        <div class="field"><label for="city">City</label>
+          <select id="city" required>
+            <option value="">Select</option>
+            <option>Bangalore</option><option>Chennai</option><option>Hyderabad</option><option>Vijayawada</option><option>Guntur</option><option>Coimbatore</option><option>Nellore</option><option>Destination / other</option>
+          </select></div>
+        <div class="field"><label for="venue">Venue (if booked)</label><input id="venue" placeholder="e.g. The Leela Palace"></div>
+        <div class="field"><label for="events">Number of events</label>
+          <select id="events" required>
+            <option value="">Select</option><option>1 to 2</option><option>3 to 4</option><option>5 or more</option>
+          </select></div>
+        <div class="field full"><label for="budget">Photography budget</label>
+          <select id="budget" required>
+            <option value="">Select</option><option>Under ₹5 lakh</option><option>₹5 to 10 lakh</option><option>₹10 lakh and above</option><option>Prefer to discuss</option>
+          </select></div>
+        <div class="field full"><label for="note">Anything else we should know</label><textarea id="note" placeholder="Optional"></textarea></div>
+
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="note">Your details go straight to our team on WhatsApp. We never share them.</p>
+        <div class="done" id="done"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="mark">VIJAYEESAM</div>
+      <p style="margin-top:8px">Vijay Eesam &amp; Co. Wedding photography and films.</p>
+    </div>
+    <div style="text-align:right">
+      <p><a href="https://www.instagram.com/vijayeesamandco/" target="_blank" rel="noopener">@vijayeesamandco</a> · <a href="https://www.instagram.com/vijayeesam/" target="_blank" rel="noopener">@vijayeesam</a></p>
+      <p>© <span id="yr"></span> Vijay Eesam &amp; Co.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#enquire">Check your date</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <button class="next" aria-label="Next">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+/* ---- Settings to fill in before going live ---- */
+const WHATSAPP_NUMBER = "";          // e.g. "919876543210" (country code, digits only). Empty = send to Instagram DM instead.
+const INSTAGRAM_HANDLE = "vijayeesam";
+
+const range = (slug, n) => Array.from({length:n}, (_,i) => `img/${slug}-${String(i+1).padStart(2,"0")}.jpg`);
+const STORIES = [
+  {title:"Janu & Jo", place:"The Leela Palace, Bengaluru", photos:range("janu-jo",5), wide:true},
+  {title:"Sweeya & Kaushik", place:"Engagement, Chennai", photos:range("sweeya-kaushik",10)},
+  {title:"Preethi & Vengal", place:"Wedding", photos:range("preethi-vengal",10)},
+  {title:"A walk to forever", place:"Under flowers and promises", photos:range("a-walk-to-forever",10)},
+  {title:"Aashritha & Sumanth", place:"Gold. Grace. Family.", photos:range("aashritha-sumanth",4)},
+  {title:"Manisha", place:"Something quietly beautiful", photos:range("manisha",10)},
+];
+
+const grid = document.getElementById("storyGrid");
+STORIES.forEach((s, si) => {
+  const el = document.createElement("article");
+  el.className = "story fade" + (s.wide ? " wide" : "");
+  el.innerHTML = `<div class="frame"><img loading="lazy" src="${s.photos[0]}" alt="${s.title}, ${s.place}"></div>
+    <h3>${s.title}</h3><p>${s.place}</p><div class="count">${s.photos.length} photographs</div>`;
+  el.addEventListener("click", () => openLB(s.photos, 0, `${s.title} · ${s.place}`));
+  grid.appendChild(el);
+});
+
+// Gallery: a mix pulled from each story, skipping the story covers
+const mix = [];
+for (let i = 0; mix.length < 20 && i < 10; i++) STORIES.forEach(s => { const p = s.photos[i+1]; if (p && mix.length < 20) mix.push({p, cap:s.title}); });
+const gal = document.getElementById("gallery-grid");
+mix.forEach((m, i) => {
+  const f = document.createElement("figure"); f.className = "fade";
+  f.innerHTML = `<img loading="lazy" src="${m.p}" alt="${m.cap}">`;
+  f.addEventListener("click", () => openLB(mix.map(x=>x.p), i, null, mix.map(x=>x.cap)));
+  gal.appendChild(f);
+});
+
+// Lightbox
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+let set = [], idx = 0, caps = null, title = "";
+function show(){ lbImg.src = set[idx]; lbCap.textContent = (caps ? caps[idx] : title) + `  ·  ${idx+1} / ${set.length}`; }
+function openLB(photos, i, t, c){ set = photos; idx = i; title = t; caps = c || null; show(); lb.classList.add("open"); document.body.style.overflow="hidden"; }
+function closeLB(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+lb.querySelector(".x").onclick = closeLB;
+lb.querySelector(".prev").onclick = e => { e.stopPropagation(); idx = (idx-1+set.length)%set.length; show(); };
+lb.querySelector(".next").onclick = e => { e.stopPropagation(); idx = (idx+1)%set.length; show(); };
+lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
+document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return;
+  if (e.key==="Escape") closeLB(); if (e.key==="ArrowRight") lb.querySelector(".next").click(); if (e.key==="ArrowLeft") lb.querySelector(".prev").click(); });
+
+// Header + reveal
+const header = document.getElementById("top");
+addEventListener("scroll", () => header.classList.toggle("solid", scrollY > 40), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".fade").forEach(el => io.observe(el));
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Enquiry: builds one message and opens WhatsApp (or Instagram DM)
+document.getElementById("enquiryForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const required = ["name","phone","date","city","events","budget"];
+  const missing = required.filter(id => !v(id));
+  required.forEach(id => document.getElementById(id).style.borderColor = missing.includes(id) ? "#b4492f" : "");
+  if (missing.length) return;
+  const month = v("date") ? new Date(v("date")+"-01").toLocaleString("en-IN",{month:"long",year:"numeric"}) : "";
+  const msg = `Hello Vijay Eesam & Co.,\n\nName: ${v("name")}\nWhatsApp: ${v("phone")}\nWedding: ${month}\nCity: ${v("city")}\nVenue: ${v("venue") || "Not booked yet"}\nEvents: ${v("events")}\nBudget: ${v("budget")}` + (v("note") ? `\nNote: ${v("note")}` : "");
+  const done = document.getElementById("done");
+  if (WHATSAPP_NUMBER) {
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    done.textContent = "Thank you. WhatsApp should open with your details. Press send and our team will reply.";
+  } else {
+    try { await navigator.clipboard.writeText(msg); } catch {}
+    window.open(`https://ig.me/m/${INSTAGRAM_HANDLE}`, "_blank");
+    done.textContent = "Thank you. Your details are copied. Paste them into the Instagram chat that just opened and press send.";
+  }
+  done.style.display = "block";
+});
+</script>
+</body>
+</html>
