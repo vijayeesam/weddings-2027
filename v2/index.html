@@ -8,136 +8,127 @@
 <meta name="description" content="Wedding films and photographs by Vijay Eesam & Co. Now taking enquiries for 2027 weddings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f6f1ea; --paper-2:#efe7dc; --ink:#1b1512; --soft:#6f6257; --wine:#6e1f2a; --wine-2:#8d2c39; --line:#ddd1c2;
-    --serif:"Fraunces", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
-  }
+  :root{--ink:#0e0c0a;--ink-2:#171410;--ink-3:#201b16;--ivory:#f3ede3;--muted:#a99d8b;--gold:#c9a463;--gold-2:#e0c48f;--line:rgba(243,237,227,.12);
+        --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
   img,video{display:block;width:100%;height:100%;object-fit:cover}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;cursor:pointer}
-  .wrap{width:min(1240px,92vw);margin:0 auto}
-  .kicker{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--wine)}
-  h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:999px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border:1px solid currentColor;background:transparent;color:inherit;transition:background .25s,color .25s,border-color .25s}
-  .btn.fill{background:var(--wine);border-color:var(--wine);color:#fff}
-  .btn.fill:hover{background:var(--wine-2);border-color:var(--wine-2)}
-  .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+  .wrap{width:min(1200px,90vw);margin:0 auto}
+  .kicker{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+  .btn{display:inline-block;padding:1rem 1.8rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--gold);transition:background .25s,color .25s}
+  .btn:hover{background:var(--gold);color:var(--ink)}
+  .btn.fill{background:var(--gold);color:var(--ink)} .btn.fill:hover{background:var(--ivory);border-color:var(--ivory)}
 
-  /* header */
-  header{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background .3s,color .3s}
-  header.solid{background:rgba(246,241,234,.94);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
-  .nav{height:70px;display:flex;align-items:center;justify-content:space-between}
-  .mark{font-family:var(--serif);font-size:1.25rem;letter-spacing:.3em}
-  .nav nav{display:flex;gap:1.8rem;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
-  .nav nav a{opacity:.85}.nav nav a:hover{opacity:1}
+  header{position:fixed;inset:0 0 auto;z-index:40;transition:background .35s}
+  header.solid{background:rgba(14,12,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+  .mark{font-family:var(--serif);font-size:1.3rem;letter-spacing:.34em}
+  .nav nav{display:flex;gap:2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+  .nav nav a{opacity:.8}.nav nav a:hover{opacity:1;color:var(--gold)}
   @media (max-width:760px){.nav nav{display:none}}
 
-  /* hero: three films playing together */
-  .hero{position:relative;height:100svh;min-height:620px;background:#0f0b09;overflow:hidden}
-  .reels3{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .reels3 video{filter:saturate(1.05)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.65) 100%)}
-  .hero-copy{position:absolute;inset:auto 0 9vh;z-index:2;color:#fff;text-align:center;padding:0 6vw}
-  .hero-copy h1{font-size:clamp(2.8rem,7vw,6.4rem)}
-  .hero-copy h1 em{font-style:italic}
-  .hero-copy p{max-width:36rem;margin:18px auto 30px;opacity:.88;font-size:1.05rem}
-  .hero-copy .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .sound-hint{position:absolute;z-index:2;top:86px;right:4vw;color:#fff;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-  @media (max-width:760px){.reels3{grid-template-columns:1fr}.reels3 video:not(:first-child){display:none}}
+  /* hero: one film, full screen */
+  .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+  .hero video{position:absolute;inset:0}
+  .hero .tall{display:none}
+  @media (max-width:760px){.hero .wide{display:none}.hero .tall{display:block}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
+  .hero-copy{position:absolute;left:0;right:0;bottom:8vh;z-index:2}
+  .hero-copy h1{font-size:clamp(2.8rem,6.4vw,5.8rem);max-width:12ch;margin:14px 0 16px}
+  .hero-copy h1 em{color:var(--gold-2)}
+  .hero-copy p{max-width:30rem;color:#ddd3c4;margin-bottom:28px}
+  .hero-copy .row{display:flex;gap:12px;flex-wrap:wrap}
 
-  .facts{border-bottom:1px solid var(--line)}
-  .facts .wrap{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;padding:26px 0;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+  .strip{border-bottom:1px solid var(--line)}
+  .strip .wrap{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:22px 0;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 
   section{padding:110px 0}
-  .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:52px}
-  .head h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
-  .head p{color:var(--soft);max-width:30rem}
-  @media (max-width:860px){.head{grid-template-columns:1fr;gap:1rem}}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:44px}
+  .head h2{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+  .head p{color:var(--muted);max-width:26rem}
+
+  /* screening room */
+  .screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .screen video{object-fit:contain}
+  .screen .cover{position:absolute;inset:0;z-index:2;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5))}
+  .screen .cover img{position:absolute;inset:0;z-index:-1}
+  .screen .disc{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-size:1.2rem;backdrop-filter:blur(6px);background:rgba(0,0,0,.2);transition:background .25s,transform .25s}
+  .screen .cover:hover .disc{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:scale(1.05)}
+  .screen .cover span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+  .screen.playing .cover{display:none}
+  .playlist{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0}
+  .playlist button{display:flex;gap:16px;align-items:center;text-align:left;padding:18px 20px;border-right:1px solid var(--line);transition:background .25s}
+  .playlist button:last-child{border-right:0}
+  .playlist button:hover{background:var(--ink-2)}
+  .playlist button.on{background:var(--ink-3)}
+  .playlist .th{width:96px;height:54px;flex:none;overflow:hidden}
+  .playlist h3{font-size:1.25rem}
+  .playlist small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.06em}
+  .playlist button.on h3{color:var(--gold-2)}
+  @media (max-width:860px){.playlist{grid-template-columns:1fr}.playlist button{border-right:0;border-bottom:1px solid var(--line)}.playlist button:last-child{border-bottom:0}}
 
   /* most loved */
-  .loved{background:var(--paper-2)}
-  .loved .grid{display:grid;grid-template-columns:1fr minmax(320px,420px);gap:64px;align-items:center}
-  .loved .big{font-family:var(--serif);font-size:clamp(4rem,10vw,8.5rem);line-height:.9;color:var(--wine)}
-  .loved .big small{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:14px}
-  .loved .copy p{color:var(--soft);max-width:32rem;margin:22px 0 28px}
-  .ig-wrap{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,30,20,.35);min-height:560px}
-  .ig-wrap .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;box-shadow:none!important}
-  @media (max-width:860px){.loved .grid{grid-template-columns:1fr;gap:36px}}
+  .loved{background:var(--ink-2)}
+  .loved .grid{display:grid;grid-template-columns:1fr 340px;gap:72px;align-items:center}
+  .loved .num{font-family:var(--serif);font-size:clamp(5rem,11vw,9rem);line-height:.85;color:var(--gold)}
+  .loved .num small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+  .loved p{color:var(--muted);max-width:30rem;margin:24px 0 30px}
+  .phone{display:block;position:relative;aspect-ratio:9/16;border-radius:34px;padding:10px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.8)}
+  .phone .in{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden}
+  .phone .tag{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:10px 12px;border-radius:12px}
+  @media (max-width:860px){.loved .grid{grid-template-columns:1fr;gap:40px}.phone{max-width:300px;margin:0 auto}}
 
-  /* reels rail */
-  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-  .reel{scroll-snap-align:start;position:relative}
-  .reel .v{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
-  .reel .v.r45{aspect-ratio:9/16}
-  .reel .v video{object-fit:cover}
-  .reel .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));color:#fff;border:0;transition:opacity .3s}
-  .reel .play span{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);background:rgba(0,0,0,.15)}
-  .reel.playing .play{opacity:0}
-  .reel h3{font-size:1.35rem;margin-top:14px}
-  .reel p{font-size:.82rem;color:var(--soft)}
-  .rail-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-  .rail-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:1.1rem}
-  .rail-nav button:hover{border-color:var(--wine);color:var(--wine)}
-
-  /* feature film */
-  .film{background:#0f0b09;color:#f3ece2}
-  .film .head p{color:#b8ab9c}
-  .film .kicker{color:#d9a6ad}
-  .film-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
-  .film-frame video{object-fit:contain;background:#000}
-  .film-frame .play{position:absolute;inset:0;border:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:16px;color:#fff;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
-  .film-frame .play span{width:86px;height:86px;border-radius:50%;background:var(--wine);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-  .film-frame.playing .play{display:none}
+  /* reels */
+  .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .reel .v{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000}
+  .reel .p{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.65));transition:opacity .3s}
+  .reel .p i{font-style:normal;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  .reel.playing .p{opacity:0}
+  .reel h3{font-size:1.3rem;margin-top:14px}
+  .reel small{color:var(--muted);font-size:.78rem}
+  @media (max-width:900px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.reel{scroll-snap-align:start}}
 
   /* photographs */
-  .photos{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:14px}
-  .photos figure{overflow:hidden;border-radius:10px;background:var(--paper-2)}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .photos figure{aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
+  .photos figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
   .photos img{transition:transform 1.2s ease}.photos figure:hover img{transform:scale(1.04)}
-  .p1{grid-column:1/6;grid-row:span 6}.p2{grid-column:6/9;grid-row:span 3}.p3{grid-column:9/13;grid-row:span 4}
-  .p4{grid-column:6/9;grid-row:span 3}.p5{grid-column:9/13;grid-row:span 4}.p6{grid-column:1/6;grid-row:span 2}
-  .photos .p6 img{object-position:center 30%}
-  @media (max-width:760px){.photos{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.photos figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5}.p1{grid-column:1/-1!important}}
+  @media (max-width:760px){.photos{grid-template-columns:1fr 1fr}.photos figure.big{grid-column:1/-1;grid-row:auto;aspect-ratio:4/5}}
 
-  /* step enquiry */
-  .ask{background:var(--wine);color:#fff}
-  .ask .wrap{max-width:760px}
-  .ask h2{font-size:clamp(2.2rem,4.5vw,3.6rem);text-align:center}
-  .ask .lead{text-align:center;opacity:.8;margin:14px 0 40px}
-  .bar{height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-bottom:34px}
-  .bar i{display:block;height:100%;width:20%;background:#fff;transition:width .4s}
-  .step{display:none;animation:rise .45s ease}
-  .step.on{display:block}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .step h3{font-size:1.9rem;margin-bottom:22px;text-align:center}
+  /* enquiry, one question at a time */
+  .ask{background:var(--ivory);color:var(--ink)}
+  .ask .wrap{max-width:720px;text-align:center}
+  .ask .kicker{color:#9a7a3e}
+  .ask h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-top:12px}
+  .ask .lead{color:#6b6152;margin:12px 0 36px}
+  .bar{height:2px;background:#e2d8c8;margin-bottom:34px}.bar i{display:block;height:100%;width:20%;background:#9a7a3e;transition:width .4s}
+  .step{display:none}.step.on{display:block;animation:rise .4s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .step h3{font-size:1.8rem;margin-bottom:22px}
   .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .chip{padding:.85rem 1.3rem;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:.95rem;transition:background .2s,color .2s}
-  .chip:hover,.chip.sel{background:#fff;color:var(--wine)}
-  .ask input{width:100%;font:inherit;font-size:1.05rem;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.5);padding:12px 2px;outline:none;border-radius:0}
-  .ask input::placeholder{color:rgba(255,255,255,.55)}
-  .ask input:focus{border-color:#fff}
-  .ask .inputs{display:grid;gap:18px;max-width:480px;margin:0 auto}
-  .ask .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
-  .ask .back{background:none;border:0;color:#fff;opacity:.7;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
-  .ask .btn{border-color:#fff}.ask .btn:hover{background:#fff;color:var(--wine)}
-  .ask .err{color:#ffd9d9;text-align:center;font-size:.88rem;margin-top:14px;min-height:1.2em}
-  .ask .thanks{text-align:center}
-  .ask .thanks p{opacity:.85;max-width:30rem;margin:14px auto 0}
+  .chip{padding:.8rem 1.25rem;border:1px solid #cdbfa8;font-size:.92rem;transition:background .2s,color .2s,border-color .2s}
+  .chip:hover,.chip.sel{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  .ask input{width:100%;font:inherit;font-size:1.05rem;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cdbfa8;padding:12px 2px;outline:none;border-radius:0;text-align:center}
+  .ask input:focus{border-color:var(--ink)}
+  .inputs{display:grid;gap:16px;max-width:440px;margin:0 auto}
+  .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
+  .back{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#7a6d58}
+  .ask .btn{border-color:var(--ink);color:var(--ink)} .ask .btn:hover{background:var(--ink);color:var(--ivory)}
+  .err{color:#a33a2a;font-size:.88rem;margin-top:14px;min-height:1.2em}
+  .thanks p{color:#6b6152;max-width:28rem;margin:12px auto 0}
 
-  footer{padding:56px 0 110px}
+  footer{padding:56px 0 110px;border-top:1px solid var(--line)}
   .foot{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
-  .foot p,.foot a{color:var(--soft);font-size:.88rem}
-  .foot a:hover{color:var(--wine)}
+  .foot p,.foot a{color:var(--muted);font-size:.86rem}.foot a:hover{color:var(--gold)}
 
-  .sticky{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:45;box-shadow:0 14px 34px -10px rgba(60,20,20,.5);transition:opacity .3s,transform .3s}
-  .sticky.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
-
-  .fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-  .fade.in{opacity:1;transform:none}
+  .sticky{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:45;white-space:nowrap;box-shadow:0 16px 36px -12px rgba(0,0,0,.7);transition:opacity .3s,transform .3s}
+  .sticky.hide{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+  .fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}.fade.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}}
 </style>
 </head>
@@ -146,221 +137,177 @@
 <header id="hdr">
   <div class="wrap nav">
     <a href="#" class="mark">VIJAYEESAM</a>
-    <nav>
-      <a href="#loved">Most loved</a>
-      <a href="#films">Films</a>
-      <a href="#photographs">Photographs</a>
-      <a href="#ask">Check your date</a>
-    </nav>
+    <nav><a href="#films">Films</a><a href="#loved">Most loved</a><a href="#photographs">Photographs</a><a href="#ask">Check your date</a></nav>
   </div>
 </header>
 
 <main>
   <section class="hero" style="padding:0">
-    <div class="reels3">
-      <video src="video/loop-1.mp4" poster="img/poster-ashritha-sumanth.jpg" autoplay muted loop playsinline></video>
-      <video src="video/loop-2.mp4" poster="img/poster-unknown-36s.jpg" autoplay muted loop playsinline></video>
-      <video src="video/loop-3.mp4" poster="img/poster-tanuvi-rashwanth.jpg" autoplay muted loop playsinline></video>
-    </div>
-    <div class="hero-copy">
-      <span class="kicker" style="color:#f0c9ce">Vijay Eesam &amp; Co.</span>
-      <h1 style="margin-top:14px">Your wedding, <em>as it felt.</em></h1>
+    <video class="wide" data-src="video/hero-wide.mp4" poster="img/hero-wide.jpg" muted loop playsinline></video>
+    <video class="tall" data-src="video/hero-tall.mp4" poster="img/hero-tall.jpg" muted loop playsinline></video>
+    <div class="hero-copy"><div class="wrap">
+      <span class="kicker">Vijay Eesam &amp; Co.</span>
+      <h1>Your wedding, <em>as it felt.</em></h1>
       <p>Wedding films and photographs from one team. Now taking enquiries for 2027.</p>
-      <div class="row">
-        <a href="#ask" class="btn fill">Check your date</a>
-        <a href="#films" class="btn ghost">Watch the films</a>
-      </div>
-    </div>
+      <div class="row"><a href="#ask" class="btn fill">Check your date</a><a href="#films" class="btn">Watch the films</a></div>
+    </div></div>
   </section>
 
-  <div class="facts"><div class="wrap">
-    <span>Nikon ambassador</span><span>Films &amp; photographs</span><span>Bangalore · Chennai · Hyderabad · Vijayawada</span>
+  <div class="strip"><div class="wrap">
+    <span>Films &amp; photographs</span><span>Taking 2027 dates</span><span>Bangalore · Chennai · Hyderabad · Vijayawada</span>
   </div></div>
-
-  <section id="loved" class="loved">
-    <div class="wrap grid">
-      <div class="copy fade">
-        <span class="kicker">Most loved on Instagram</span>
-        <div class="big" style="margin-top:18px">76K<small>likes on one reel</small></div>
-        <p>One unscripted moment from a wedding we filmed. This is the kind of film we make: the real moments, the ones your family will replay for years.</p>
-        <a href="https://www.instagram.com/vijayeesamandco/" target="_blank" rel="noopener" class="btn">More on @vijayeesamandco</a>
-      </div>
-      <div class="ig-wrap fade">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYzYnmnhcXF/" data-instgrm-version="14">
-          <a href="https://www.instagram.com/reel/DYzYnmnhcXF/" target="_blank" rel="noopener">Watch on Instagram</a>
-        </blockquote>
-      </div>
-    </div>
-  </section>
 
   <section id="films">
     <div class="wrap">
-      <div class="head fade">
-        <div><span class="kicker">Short films</span><h2 style="margin-top:12px">A minute of each wedding</h2></div>
-        <p>Tap a film to play it with sound.</p>
+      <div class="head fade"><div><span class="kicker">The films</span><h2 style="margin-top:12px">Press play, with sound</h2></div>
+        <p>Three weddings, filmed the way they felt. Pick one below.</p></div>
+      <div class="screen fade" id="screen">
+        <video id="player" playsinline preload="none"></video>
+        <button class="cover" id="cover"><img id="coverImg" alt=""><div class="disc">▶</div><span id="coverLabel"></span></button>
       </div>
-      <div class="rail" id="rail"></div>
-      <div class="rail-nav"><button id="prev" aria-label="Scroll back">←</button><button id="next" aria-label="Scroll forward">→</button></div>
+      <div class="playlist fade" id="playlist"></div>
     </div>
   </section>
 
-  <section class="film">
-    <div class="wrap">
-      <div class="head fade">
-        <div><span class="kicker">The full film</span><h2 style="margin-top:12px">Preethi &amp; Vengal</h2></div>
-        <p>Five minutes from Preethi and Vengal's wedding. This is what a full wedding film from us looks like.</p>
+  <section id="loved" class="loved">
+    <div class="wrap grid">
+      <div class="fade">
+        <span class="kicker">Most loved on Instagram</span>
+        <div class="num" style="margin-top:20px">76K<small>likes on one reel</small></div>
+        <p>One unscripted moment from a wedding we filmed. The real moments are the ones your family will replay for years.</p>
+        <a href="https://www.instagram.com/reel/DYzYnmnhcXF/" target="_blank" rel="noopener" class="btn">Watch it on Instagram</a>
       </div>
-      <div class="film-frame fade" id="filmFrame">
-        <video id="film" src="video/preethi-vengal-film.mp4" poster="img/poster-preethi-vengal-film.jpg" preload="none" playsinline controls></video>
-        <button class="play" id="filmPlay"><span>▶</span>Play the film · 5:23</button>
-      </div>
+      <a class="phone fade" href="https://www.instagram.com/reel/DYzYnmnhcXF/" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram">
+        <div class="in"><img src="img/most-loved.jpg" alt="Bride's hands holding a phone, from the most-liked reel"><div class="tag"><span>@vijayeesamandco</span><span>♥ 76K</span></div></div>
+      </a>
     </div>
   </section>
 
-  <section id="photographs">
+  <section id="reels">
     <div class="wrap">
-      <div class="head fade">
-        <div><span class="kicker">Photographs</span><h2 style="margin-top:12px">And the portraits you will frame</h2></div>
-        <p>Films and photographs from the same team, on the same day.</p>
-      </div>
+      <div class="head fade"><div><span class="kicker">Reels</span><h2 style="margin-top:12px">Short and unscripted</h2></div>
+        <p>Tap to play with sound.</p></div>
+      <div class="reels" id="reelGrid"></div>
+    </div>
+  </section>
+
+  <section id="photographs" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head fade"><div><span class="kicker">Photographs</span><h2 style="margin-top:12px">And the portraits you will frame</h2></div>
+        <p>Films and photographs from the same team, on the same day.</p></div>
       <div class="photos fade">
-        <figure class="p1"><img loading="lazy" src="img/gold-bride-portrait-01.jpg" alt="Bride in gold Kanjeevaram, seated portrait"></figure>
-        <figure class="p2"><img loading="lazy" src="img/aashritha-sumanth-01.jpg" alt="Aashritha, bridal portrait"></figure>
-        <figure class="p3"><img loading="lazy" src="img/preethi-vengal-01.jpg" alt="Preethi and Vengal on palace steps"></figure>
-        <figure class="p4"><img loading="lazy" src="img/manisha-01.jpg" alt="Manisha under her veil"></figure>
-        <figure class="p5"><img loading="lazy" src="img/a-walk-to-forever-01.jpg" alt="Couple walking under a floral arch"></figure>
-        <figure class="p6"><img loading="lazy" src="img/janu-jo-01.jpg" alt="Janu, The Leela Palace Bengaluru"></figure>
+        <figure class="big"><img loading="lazy" src="img/gold-bride-portrait-01.jpg" alt="Bride in gold Kanjeevaram, seated portrait"></figure>
+        <figure><img loading="lazy" src="img/aashritha-sumanth-01.jpg" alt="Aashritha, bridal portrait"></figure>
+        <figure><img loading="lazy" src="img/manisha-01.jpg" alt="Manisha under her veil"></figure>
+        <figure><img loading="lazy" src="img/preethi-vengal-01.jpg" alt="Preethi and Vengal on palace steps"></figure>
+        <figure><img loading="lazy" src="img/a-walk-to-forever-01.jpg" alt="Couple walking under a floral arch"></figure>
       </div>
     </div>
   </section>
 
   <section id="ask" class="ask">
     <div class="wrap">
+      <span class="kicker">Enquire</span>
       <h2>Is your date still open?</h2>
       <p class="lead">Five quick questions. We reply on WhatsApp, usually within a day.</p>
       <div class="bar"><i id="barFill"></i></div>
-
-      <div class="step on" data-step="1">
-        <h3>When is the wedding?</h3>
-        <div class="inputs"><input id="q-date" type="month" aria-label="Wedding month"></div>
-      </div>
-      <div class="step" data-step="2">
-        <h3>Where is it happening?</h3>
-        <div class="chips" data-key="city">
-          <button class="chip">Bangalore</button><button class="chip">Chennai</button><button class="chip">Hyderabad</button><button class="chip">Vijayawada</button><button class="chip">Guntur</button><button class="chip">Coimbatore</button><button class="chip">Nellore</button><button class="chip">Destination / other</button>
-        </div>
-      </div>
-      <div class="step" data-step="3">
-        <h3>How many events?</h3>
-        <div class="chips" data-key="events">
-          <button class="chip">1 to 2</button><button class="chip">3 to 4</button><button class="chip">5 or more</button>
-        </div>
-      </div>
-      <div class="step" data-step="4">
-        <h3>Your budget for films and photographs</h3>
-        <div class="chips" data-key="budget">
-          <button class="chip">Under ₹5 lakh</button><button class="chip">₹5 to 10 lakh</button><button class="chip">₹10 lakh and above</button><button class="chip">Prefer to discuss</button>
-        </div>
-      </div>
-      <div class="step" data-step="5">
-        <h3>Where should we reach you?</h3>
-        <div class="inputs">
-          <input id="q-name" placeholder="Your name" autocomplete="name">
-          <input id="q-phone" type="tel" placeholder="WhatsApp number" autocomplete="tel">
-          <input id="q-venue" placeholder="Venue, if booked (optional)">
-        </div>
-      </div>
-      <div class="step thanks" data-step="6">
-        <h3>Thank you.</h3>
-        <p id="thanksMsg"></p>
-      </div>
-
+      <div class="step on" data-step="1"><h3>When is the wedding?</h3><div class="inputs"><input id="q-date" type="month" aria-label="Wedding month"></div></div>
+      <div class="step" data-step="2"><h3>Where is it happening?</h3><div class="chips" data-key="city">
+        <button class="chip">Bangalore</button><button class="chip">Chennai</button><button class="chip">Hyderabad</button><button class="chip">Vijayawada</button><button class="chip">Guntur</button><button class="chip">Coimbatore</button><button class="chip">Nellore</button><button class="chip">Destination / other</button></div></div>
+      <div class="step" data-step="3"><h3>How many events?</h3><div class="chips" data-key="events"><button class="chip">1 to 2</button><button class="chip">3 to 4</button><button class="chip">5 or more</button></div></div>
+      <div class="step" data-step="4"><h3>Your budget for films and photographs</h3><div class="chips" data-key="budget">
+        <button class="chip">Under ₹5 lakh</button><button class="chip">₹5 to 10 lakh</button><button class="chip">₹10 lakh and above</button><button class="chip">Prefer to discuss</button></div></div>
+      <div class="step" data-step="5"><h3>Where should we reach you?</h3><div class="inputs">
+        <input id="q-name" placeholder="Your name" autocomplete="name"><input id="q-phone" type="tel" placeholder="WhatsApp number" autocomplete="tel"><input id="q-venue" placeholder="Venue, if booked (optional)"></div></div>
+      <div class="step thanks" data-step="6"><h3>Thank you.</h3><p id="thanksMsg"></p></div>
       <div class="err" id="err"></div>
-      <div class="ctl" id="ctl">
-        <button class="back" id="back" style="visibility:hidden">← Back</button>
-        <button class="btn" id="nextBtn">Next</button>
-      </div>
+      <div class="ctl" id="ctl"><button class="back" id="back" style="visibility:hidden">← Back</button><button class="btn" id="nextBtn">Next</button></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div><div class="mark">VIJAYEESAM</div><p style="margin-top:8px">Vijay Eesam &amp; Co. Wedding films and photographs.</p></div>
-    <div style="text-align:right">
-      <p><a href="https://www.instagram.com/vijayeesamandco/" target="_blank" rel="noopener">@vijayeesamandco</a> · <a href="https://www.instagram.com/vijayeesam/" target="_blank" rel="noopener">@vijayeesam</a></p>
-      <p>© <span id="yr"></span> Vijay Eesam &amp; Co.</p>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap foot">
+  <div><div class="mark">VIJAYEESAM</div><p style="margin-top:8px">Vijay Eesam &amp; Co. Wedding films and photographs.</p></div>
+  <div style="text-align:right"><p><a href="https://www.instagram.com/vijayeesamandco/" target="_blank" rel="noopener">@vijayeesamandco</a> · <a href="https://www.instagram.com/vijayeesam/" target="_blank" rel="noopener">@vijayeesam</a></p><p>© <span id="yr"></span> Vijay Eesam &amp; Co.</p></div>
+</div></footer>
 
 <a href="#ask" class="btn fill sticky hide" id="sticky">Check your 2027 date</a>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 /* ---- Settings to fill in before going live ---- */
 const WHATSAPP_NUMBER = "";      // e.g. "919876543210". Empty = enquiries go to Instagram DM.
 const INSTAGRAM_HANDLE = "vijayeesam";
 
+const FILMS = [
+  {src:"preethi-vengal-film", title:"Preethi & Vengal", len:"5:23 · full film"},
+  {src:"arvindh-ashritha", title:"Arvindh & Ashritha", len:"1:51"},
+  {src:"tanuvi-rashwanth", title:"Tanuvi & Rashwanth", len:"1:07"},
+];
 const REELS = [
-  {src:"ashritha-sumanth", title:"Aashritha & Sumanth", note:"Wedding film · 0:56"},
-  {src:"jyothika-prajwal", title:"Jyothika & Prajwal", note:"You won't expect this from the bride · 0:17"},
-  {src:"tanuvi-rashwanth", title:"Tanuvi & Rashwanth", note:"Wedding film · 1:07"},
-  {src:"arvindh-ashritha", title:"Arvindh & Ashritha", note:"Wedding film · 1:51"},
-  {src:"rithi-rakshith", title:"Rithi & Rakshith", note:"Short film · 0:21"},
-  {src:"unknown-36s", title:"Under the confetti", note:"Wedding film · 0:37"},
-  {src:"siri-bhanush", title:"Siri & Bhanush", note:"Short film · 0:24"},
+  {src:"unknown-36s", title:"Under the confetti", len:"0:36"},
+  {src:"ashritha-sumanth", title:"Aashritha & Sumanth", len:"0:56"},
+  {src:"jyothika-prajwal", title:"Jyothika & Prajwal", len:"0:17"},
+  {src:"rithi-rakshith", title:"Rithi & Rakshith", len:"0:21"},
 ];
 
-const rail = document.getElementById("rail");
-REELS.forEach(r => {
-  const el = document.createElement("article");
-  el.className = "reel fade";
-  el.innerHTML = `<div class="v"><video preload="none" playsinline poster="img/poster-${r.src}.jpg" src="video/${r.src}.mp4"></video>
-    <button class="play" aria-label="Play ${r.title}"><span>▶</span></button></div>
-    <h3>${r.title}</h3><p>${r.note}</p>`;
-  const v = el.querySelector("video");
-  const toggle = () => {
-    if (v.paused) {
-      document.querySelectorAll(".reel video, #film").forEach(o => { if (o !== v) { o.pause(); o.closest(".reel,.film-frame")?.classList.remove("playing"); } });
-      v.muted = false; v.play(); el.classList.add("playing");
-    } else { v.pause(); el.classList.remove("playing"); }
-  };
-  el.querySelector(".play").addEventListener("click", toggle);
-  v.addEventListener("click", toggle);
-  v.addEventListener("ended", () => el.classList.remove("playing"));
-  rail.appendChild(el);
+const stopAll = except => document.querySelectorAll("video[data-sound]").forEach(v => { if (v !== except && !v.paused) { v.pause(); v.closest(".reel,.screen")?.classList.remove("playing"); } });
+
+// Hero: load only the clip that fits the screen
+const heroClip = document.querySelector(matchMedia("(max-width:760px)").matches ? ".hero .tall" : ".hero .wide");
+heroClip.src = heroClip.dataset.src; heroClip.play().catch(() => {});
+
+// Screening room
+const player = document.getElementById("player"), screen = document.getElementById("screen"), cover = document.getElementById("cover");
+player.dataset.sound = "1";
+const list = document.getElementById("playlist");
+function load(i, autoplay){
+  const f = FILMS[i];
+  player.src = `video/${f.src}.mp4`; player.poster = `img/poster-${f.src}.jpg`;
+  document.getElementById("coverImg").src = `img/poster-${f.src}.jpg`;
+  document.getElementById("coverLabel").textContent = `${f.title} · ${f.len}`;
+  list.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+  screen.classList.remove("playing");
+  if (autoplay) { stopAll(player); screen.classList.add("playing"); player.controls = true; player.play(); }
+  else player.controls = false;
+}
+FILMS.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = `<div class="th"><img src="img/poster-${f.src}.jpg" alt=""></div><div><h3>${f.title}</h3><small>${f.len}</small></div>`;
+  b.onclick = () => { load(i, true); screen.scrollIntoView({behavior:"smooth", block:"center"}); };
+  list.appendChild(b);
 });
-const step = () => rail.querySelector(".reel").offsetWidth + 18;
-document.getElementById("prev").onclick = () => rail.scrollBy({left:-step(), behavior:"smooth"});
-document.getElementById("next").onclick = () => rail.scrollBy({left:step(), behavior:"smooth"});
+cover.onclick = () => { stopAll(player); screen.classList.add("playing"); player.controls = true; player.play(); };
+load(0, false);
 
-// Feature film
-const film = document.getElementById("film"), frame = document.getElementById("filmFrame");
-document.getElementById("filmPlay").onclick = () => {
-  document.querySelectorAll(".reel video").forEach(o => { o.pause(); o.closest(".reel").classList.remove("playing"); });
-  frame.classList.add("playing"); film.play();
-};
+// Reels
+const grid = document.getElementById("reelGrid");
+REELS.forEach(r => {
+  const el = document.createElement("article"); el.className = "reel fade";
+  el.innerHTML = `<div class="v"><video preload="none" playsinline poster="img/poster-${r.src}.jpg" src="video/${r.src}.mp4"></video><button class="p" aria-label="Play ${r.title}"><span></span><i>▶</i></button></div><h3>${r.title}</h3><small>${r.len}</small>`;
+  const v = el.querySelector("video"); v.dataset.sound = "1";
+  const toggle = () => { if (v.paused) { stopAll(v); v.play(); el.classList.add("playing"); } else { v.pause(); el.classList.remove("playing"); } };
+  el.querySelector(".p").onclick = toggle; v.onclick = toggle; v.onended = () => el.classList.remove("playing");
+  grid.appendChild(el);
+});
 
-// Header, sticky CTA, reveals
+// Header, sticky button, reveals
 const hdr = document.getElementById("hdr"), sticky = document.getElementById("sticky"), ask = document.getElementById("ask");
 addEventListener("scroll", () => {
-  hdr.classList.toggle("solid", scrollY > innerHeight * .8);
+  hdr.classList.toggle("solid", scrollY > 60);
   const r = ask.getBoundingClientRect();
-  sticky.classList.toggle("hide", scrollY < innerHeight * .9 || (r.top < innerHeight && r.bottom > 0));
+  sticky.classList.toggle("hide", scrollY < innerHeight * .8 || (r.top < innerHeight && r.bottom > 0));
 }, {passive:true});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
 document.querySelectorAll(".fade").forEach(el => io.observe(el));
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// Step-by-step enquiry
+// Enquiry, one question at a time
 const A = {}; let cur = 1; const LAST = 5;
 const err = document.getElementById("err"), nextBtn = document.getElementById("nextBtn"), back = document.getElementById("back");
-document.querySelectorAll(".chips").forEach(group => group.addEventListener("click", e => {
+document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
-  group.querySelectorAll(".chip").forEach(x => x.classList.remove("sel")); c.classList.add("sel");
-  A[group.dataset.key] = c.textContent; err.textContent = "";
-  setTimeout(() => go(cur + 1), 220);
+  g.querySelectorAll(".chip").forEach(x => x.classList.remove("sel")); c.classList.add("sel");
+  A[g.dataset.key] = c.textContent; err.textContent = ""; setTimeout(() => go(cur + 1), 220);
 }));
 function valid(n){
   if (n === 1) { A.date = document.getElementById("q-date").value; return !!A.date || "Pick the month of the wedding."; }
@@ -368,7 +315,7 @@ function valid(n){
   if (n === 3) return !!A.events || "Pick the number of events.";
   if (n === 4) return !!A.budget || "Pick a budget range.";
   if (n === 5) { A.name = document.getElementById("q-name").value.trim(); A.phone = document.getElementById("q-phone").value.trim(); A.venue = document.getElementById("q-venue").value.trim();
-    return (A.name && A.phone.replace(/\D/g,"").length >= 10) || "Add your name and a WhatsApp number."; }
+    return (A.name && A.phone.replace(/\D/g, "").length >= 10) || "Add your name and a WhatsApp number."; }
   return true;
 }
 function go(n){
@@ -380,8 +327,7 @@ function go(n){
   back.style.visibility = cur > 1 ? "visible" : "hidden";
   nextBtn.textContent = cur === LAST ? "Send" : "Next";
 }
-nextBtn.onclick = () => go(cur + 1);
-back.onclick = () => go(cur - 1);
+nextBtn.onclick = () => go(cur + 1); back.onclick = () => go(cur - 1);
 async function send(){
   const month = new Date(A.date + "-01").toLocaleString("en-IN", {month:"long", year:"numeric"});
   const msg = `Hello Vijay Eesam & Co.,\n\nName: ${A.name}\nWhatsApp: ${A.phone}\nWedding: ${month}\nCity: ${A.city}\nVenue: ${A.venue || "Not booked yet"}\nEvents: ${A.events}\nBudget: ${A.budget}`;
@@ -389,9 +335,8 @@ async function send(){
   if (WHATSAPP_NUMBER) { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank"); text = "WhatsApp should now be open with your details. Press send and we'll take it from there."; }
   else { try { await navigator.clipboard.writeText(msg); } catch {} window.open(`https://ig.me/m/${INSTAGRAM_HANDLE}`, "_blank"); text = "Your details are copied. Paste them into the Instagram chat that just opened and press send."; }
   document.getElementById("thanksMsg").textContent = text;
-  cur = 6; document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s.dataset.step === "6"));
-  document.getElementById("barFill").style.width = "100%";
-  document.getElementById("ctl").style.display = "none";
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s.dataset.step === "6"));
+  document.getElementById("barFill").style.width = "100%"; document.getElementById("ctl").style.display = "none";
 }
 </script>
 </body>
