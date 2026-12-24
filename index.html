@@ -227,7 +227,7 @@
         <div class="field full"><label for="note">Anything else we should know</label><textarea id="note" placeholder="Optional"></textarea></div>
 
         <button class="btn" type="submit">Send enquiry</button>
-        <p class="note">Your details go straight to our team on WhatsApp. We never share them.</p>
+        <p class="note">Your details go straight to our team. We never share them.</p>
         <div class="done" id="done"></div>
       </form>
     </div>
@@ -264,8 +264,8 @@ const waBtn = document.querySelector(".wa");
 const waToggle = () => waBtn && waBtn.classList.toggle("hide", scrollY < innerHeight * .8);
 addEventListener("scroll", waToggle, {passive:true}); waToggle();
 /* ---- Settings to fill in before going live ---- */
-const WHATSAPP_NUMBER = "";          // e.g. "919876543210" (country code, digits only). Empty = send to Instagram DM instead.
-const INSTAGRAM_HANDLE = "vijayeesam";
+const SHEET_URL = "";                  // Google Apps Script web app URL (…/exec). Empty = open WhatsApp directly.
+const WHATSAPP_NUMBER = "919100676558";
 
 const range = (slug, n) => Array.from({length:n}, (_,i) => `img/${slug}-${String(i+1).padStart(2,"0")}.jpg`);
 const STORIES = [
@@ -318,24 +318,39 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".fade").forEach(el => io.observe(el));
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// Enquiry: builds one message and opens WhatsApp (or Instagram DM)
+// Enquiry: saves the details to the Google Sheet and shows a thank-you message
 document.getElementById("enquiryForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
+  const form = e.target, v = id => document.getElementById(id).value.trim();
   const required = ["name","phone","date","city","events","budget"];
   const missing = required.filter(id => !v(id));
   required.forEach(id => document.getElementById(id).style.borderColor = missing.includes(id) ? "#b4492f" : "");
   if (missing.length) return;
-  const month = v("date") ? new Date(v("date")+"-01").toLocaleString("en-IN",{month:"long",year:"numeric"}) : "";
-  const msg = `Hello Vijay Eesam & Co.,\n\nName: ${v("name")}\nWhatsApp: ${v("phone")}\nWedding: ${month}\nCity: ${v("city")}\nVenue: ${v("venue") || "Not booked yet"}\nEvents: ${v("events")}\nBudget: ${v("budget")}` + (v("note") ? `\nNote: ${v("note")}` : "");
-  const done = document.getElementById("done");
-  if (WHATSAPP_NUMBER) {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  const btn = form.querySelector("button[type=submit]"), done = document.getElementById("done");
+  btn.disabled = true; btn.textContent = "Sending…";
+  const data = {
+    name: v("name"), phone: v("phone"),
+    wedding: new Date(v("date")+"-01").toLocaleString("en-IN",{month:"long",year:"numeric"}),
+    city: v("city"), venue: v("venue"), events: v("events"), budget: v("budget"), note: v("note"),
+    page: location.href
+  };
+  const msg = `Hello Vijay Eesam & Co.,\n\nName: ${data.name}\nWhatsApp: ${data.phone}\nWedding: ${data.wedding}\nCity: ${data.city}\nVenue: ${data.venue || "Not booked yet"}\nEvents: ${data.events}\nBudget: ${data.budget}` + (data.note ? `\nNote: ${data.note}` : "");
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (!SHEET_URL) {
+    window.open(waLink, "_blank");
+    btn.disabled = false; btn.textContent = "Send enquiry";
     done.textContent = "Thank you. WhatsApp should open with your details. Press send and our team will reply.";
-  } else {
-    try { await navigator.clipboard.writeText(msg); } catch {}
-    window.open(`https://ig.me/m/${INSTAGRAM_HANDLE}`, "_blank");
-    done.textContent = "Thank you. Your details are copied. Paste them into the Instagram chat that just opened and press send.";
+    done.style.display = "block";
+    return;
+  }
+  try {
+    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data)});
+    form.querySelectorAll(".field, .btn, .note").forEach(el => el.style.display = "none");
+    done.innerHTML = 'Thank you. We have your details, and our team will get in touch with you soon.<br><br><a class="btn" target="_blank" rel="noopener">Prefer WhatsApp? Message us</a>';
+    done.querySelector("a").href = waLink;
+  } catch {
+    btn.disabled = false; btn.textContent = "Send enquiry";
+    done.textContent = "Something went wrong. Please try again in a moment.";
   }
   done.style.display = "block";
 });
