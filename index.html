@@ -264,7 +264,7 @@ const waBtn = document.querySelector(".wa");
 const waToggle = () => waBtn && waBtn.classList.toggle("hide", scrollY < innerHeight * .8);
 addEventListener("scroll", waToggle, {passive:true}); waToggle();
 /* ---- Settings to fill in before going live ---- */
-const SHEET_URL = "";                  // Google Apps Script web app URL (…/exec). Empty = open WhatsApp directly.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyszmRLBn7TuhQRO4Xp3WxkQc6POVRlMlTt4dutLeyUK6Eq7meQ-Zzo-cjNQ9KjgKoJ8g/exec";                  // Google Apps Script web app URL (…/exec). Empty = open WhatsApp directly.
 const WHATSAPP_NUMBER = "919100676558";
 
 const range = (slug, n) => Array.from({length:n}, (_,i) => `img/${slug}-${String(i+1).padStart(2,"0")}.jpg`);
